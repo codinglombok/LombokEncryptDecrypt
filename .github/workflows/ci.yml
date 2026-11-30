@@ -34,10 +34,10 @@ jobs:
     runs-on: ${{ matrix.os }}
     # Bun/glibc macOS pernah menggantung 45+ menit tanpa satu test pun
     # gagal tercatat — batasi durasi job dan upload bukti saat gagal.
-    # 15m cukup: runInBand di bawah selesai ~2-3 menit di runner paling lambat,
-    # dan kalau hang tetap terjadi kita dapat artefak diagnosa 15 menit
-    # lebih cepat (bukan 30).
-    timeout-minutes: 15
+    # macOS rerun sebelumnya dikancel tepat pada 15 menit tanpa test failure;
+    # naikkan allowance ke 30 menit agar Jest runInBand dapat selesai pada
+    # runner macOS paling lambat, sambil tetap menjaga artefak gagal/cancelled.
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
