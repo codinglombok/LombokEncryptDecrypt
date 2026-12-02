@@ -97,7 +97,25 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
       - run: pip install "safety==3.2.3" "filelock>=4.2.1,<5" "typer>=0.12.1,<0.16.0" "setuptools<81" "marshmallow<4.0.0"
-      - run: safety check
+      - name: Write project requirements
+        run: |
+          python - <<'PY'
+          import pathlib
+          import tomllib
+
+          project = tomllib.loads(pathlib.Path("pyproject.toml").read_text())
+          dependencies = project["project"].get("dependencies", [])
+          for requirements_file in pathlib.Path("ports/python").glob("requirements*.txt"):
+              dependencies.extend(
+                  line
+                  for line in requirements_file.read_text().splitlines()
+                  if line.strip() and not line.lstrip().startswith("#")
+              )
+          pathlib.Path("python-project-requirements.txt").write_text(
+              "\n".join(dependencies) + ("\n" if dependencies else "")
+          )
+          PY
+      - run: safety check -r python-project-requirements.txt
 
   govulncheck:
     needs: config
