@@ -94,7 +94,7 @@ function integerify(b: Uint8Array, r: number): bigint {
 
 function romix(block: Uint8Array, N: number, r: number): Uint8Array {
   const v = new Uint8Array(N * 128 * r);
-  let b = Uint8Array.from(block);
+  let b: Uint8Array = Uint8Array.from(block);
   // 1: X ← B; 2: for i = 0 to N−1 do V_i ← X; X ← BlockMix(X)
   for (let i = 0; i < N; i++) {
     v.set(b, i * 128 * r);

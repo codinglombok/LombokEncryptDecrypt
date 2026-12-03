@@ -44,7 +44,7 @@ function expand(hashName: KdfHash, prk: Uint8Array, info: Uint8Array, length: nu
       `HKDF output length ${length} exceeds the maximum for ${hashName} (${hash.outputSize * 255} bytes)`,
     );
   }
-  let t = new Uint8Array(0);
+  let t: Uint8Array = new Uint8Array(0);
   const chunks: Uint8Array[] = [];
   for (let i = 1; i <= blocks; i++) {
     t = hmacRaw(hash, prk, concatBytes(t, info, new Uint8Array([i])));

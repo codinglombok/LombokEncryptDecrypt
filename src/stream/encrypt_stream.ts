@@ -143,7 +143,7 @@ export interface EncryptStream {
 
 export function createEncryptStream(options: StreamOptions): EncryptStream {
   const base = initBase(options);
-  let buffer = new Uint8Array(0);
+  let buffer: Uint8Array = new Uint8Array(0);
   let index = 0;
 
   return {
