@@ -70,7 +70,7 @@ function gf128Multiply(x: Uint8Array, y: Uint8Array): Uint8Array {
 }
 
 function ghash(h: Uint8Array, aad: Uint8Array, ciphertext: Uint8Array): Uint8Array {
-  let y = new Uint8Array(16);
+  let y: Uint8Array = new Uint8Array(16);
   const process = (data: Uint8Array): void => {
     for (let off = 0; off < data.length; off += 16) {
       const block = new Uint8Array(16);

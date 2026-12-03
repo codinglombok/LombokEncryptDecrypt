@@ -51,12 +51,14 @@ async function deriveSubtle(
 ): Promise<Uint8Array> {
   const { bytesToBase64Url } = await import('../utils/encoding.js');
   const algName = curve.startsWith('X') ? curve : 'ECDH';
+  const privateKeyCopy = Uint8Array.from(privateKey);
+  const publicKeyCopy = Uint8Array.from(publicKey);
 
   let privCk: CryptoKey;
   if (curve.startsWith('X')) {
     privCk = await globalThis.crypto.subtle.importKey(
       'raw',
-      privateKey,
+      privateKeyCopy,
       { name: curve } as AlgorithmIdentifier,
       false,
       ['deriveBits'],
@@ -81,7 +83,7 @@ async function deriveSubtle(
   if (curve.startsWith('X')) {
     pubCk = await globalThis.crypto.subtle.importKey(
       'raw',
-      publicKey,
+      publicKeyCopy,
       { name: curve } as AlgorithmIdentifier,
       false,
       [],
@@ -89,7 +91,7 @@ async function deriveSubtle(
   } else {
     pubCk = await globalThis.crypto.subtle.importKey(
       'raw',
-      publicKey,
+      publicKeyCopy,
       { name: 'ECDH', namedCurve: curve },
       false,
       [],

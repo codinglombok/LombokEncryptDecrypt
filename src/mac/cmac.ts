@@ -59,7 +59,7 @@ function cmacRaw(key: Uint8Array, message: Uint8Array): Uint8Array {
     for (let i = 0; i < 16; i++) lastBlock[i] ^= k2[i];
   }
 
-  let x = new Uint8Array(16);
+  let x: Uint8Array = new Uint8Array(16);
   for (let i = 0; i < n - 1; i++) {
     const block = new Uint8Array(16);
     block.set(message.subarray(i * 16, i * 16 + 16));

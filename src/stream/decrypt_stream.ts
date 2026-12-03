@@ -77,7 +77,7 @@ export function createDecryptStream(options: StreamDecryptOptions): DecryptStrea
   const ivLen = ivLength(options.algorithm);
   const headerLen = 4 + 1 + ivLen + 4;
 
-  let buffer = new Uint8Array(0);
+  let buffer: Uint8Array = new Uint8Array(0);
   let expectedIndex = 0;
   let sawLast = false;
   let finished = false;
