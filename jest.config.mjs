@@ -28,10 +28,10 @@ const config = {
       },
     ],
   },
-  testMatch: [
-    '<rootDir>/tests/unit/**/*.test.ts',
-    '<rootDir>/tests/integration/**/*.test.ts',
-    '<rootDir>/tests/vectors/**/*.test.ts',
+  testRegex: [
+    '/tests/unit/.*\\.test\\.ts$',
+    '/tests/integration/.*\\.test\\.ts$',
+    '/tests/vectors/.*\\.test\\.ts$',
   ],
   collectCoverageFrom: [
     'src/**/*.ts',
